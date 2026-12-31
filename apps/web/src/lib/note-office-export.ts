@@ -250,7 +250,7 @@ const tableXml = (rows: string[][]) => {
           .join("")}</w:tr>`,
     )
     .join("");
-  return `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>${borders}</w:tblBorders></w:tbl>${paragraphXml([{ text: "" }])}`;
+  return `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblBorders>${borders}</w:tblBorders></w:tblPr>${body}</w:tbl>${paragraphXml([{ text: "" }])}`;
 };
 
 export const buildNoteDocx = (input: NoteOfficeExportInput): Blob => {
