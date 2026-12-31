@@ -3,7 +3,6 @@ import { ChevronLeft, Loader2, Server } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { normalizeInstanceUrl } from "@edgeever/shared/public-demo";
 import { Button } from "@/components/ui/button";
-import { GitHubRepositoryLink } from "@/components/GitHubRepositoryLink";
 import {
   AppleProviderIcon,
   GitHubProviderIcon,
@@ -278,10 +277,6 @@ export const LoginScreen = ({
               </p>
             </div>
           </div>
-          <GitHubRepositoryLink
-            className="h-8 w-8 shrink-0 justify-center rounded-full border border-slate-200/90 bg-slate-50/70 text-slate-500 opacity-75 transition hover:border-slate-300 hover:bg-card hover:text-slate-900 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/15 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:text-white"
-            iconClassName="h-3.5 w-3.5"
-          />
         </div>
 
         {mfa ? (

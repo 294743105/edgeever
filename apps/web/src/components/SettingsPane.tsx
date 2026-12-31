@@ -33,12 +33,8 @@ import type { NoteProsePatch, ResolvedNoteProse } from "@edgeever/shared";
 import { BETA_BADGE_CLASSNAME, WORKSPACE_PAGE_TITLE_CLASSNAME } from "@/lib/workspace-ui";
 import { cn } from "@/lib/utils";
 import type { NoteImportController } from "@/lib/note-import/controller";
-import { AuthorXSettingsLink } from "./settings/AuthorXSettingsLink";
-import { FeedbackLink } from "./settings/FeedbackLink";
-import { GitHubStarSettingsLink } from "./settings/GitHubStarSettingsLink";
 import type { StartupNotebookSettingsProps } from "./settings/StartupNotebookSettingsItem";
 import { PreferenceCard } from "./settings/PreferenceCard";
-import { SponsorSettingsLink } from "./settings/SponsorSettingsLink";
 import { ThemeToggle } from "./ThemeToggle";
 import type { AuthSession, AuthUser, CloudInstanceInfo } from "@edgeever/shared";
 import { contentEnterMotion } from "@/lib/motion";
@@ -299,14 +295,6 @@ export const SettingsPane = ({
               noteProse={noteProse}
               onNoteProseChange={onNoteProseChange}
             />
-            {key === "general" ? (
-              <div className="hidden divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-card lg:block">
-                <GitHubStarSettingsLink />
-                <FeedbackLink />
-                <AuthorXSettingsLink />
-                <SponsorSettingsLink />
-              </div>
-            ) : null}
           </div>
         );
       case "shortcuts":
@@ -569,12 +557,6 @@ export const SettingsPane = ({
                     </button>
                   );
                 })}
-              </div>
-              <div className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-card">
-                <GitHubStarSettingsLink />
-                <FeedbackLink />
-                <AuthorXSettingsLink />
-                <SponsorSettingsLink />
               </div>
             </div>
           ) : (
