@@ -357,6 +357,10 @@ export const buildNoteXlsx = async (input: NoteOfficeExportInput): Promise<Blob>
     const tableSheet = utils.aoa_to_sheet(table);
     const width = Math.max(1, ...table.map((row) => row.length));
     tableSheet["!cols"] = Array.from({ length: width }, () => ({ wch: 24 }));
+    tableSheet["!rows"] = table.map((row) => {
+      const lines = Math.max(1, ...row.map((cell) => Math.ceil(String(cell).length / 22)));
+      return { hpt: Math.min(220, Math.max(15, lines * 15)) };
+    });
     utils.book_append_sheet(workbook, tableSheet, `表格${index + 1}`);
   });
   const data = write(workbook, { bookType: "xlsx", type: "array" }) as ArrayBuffer;
