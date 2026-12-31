@@ -16,7 +16,7 @@ export type NoteOfficeExportInput = {
   fallbackTitle: string;
 };
 
-type Run = { text: string; bold?: boolean; italic?: boolean; underline?: boolean; strike?: boolean; code?: boolean };
+type Run = { text: string; bold?: boolean; italic?: boolean; underline?: boolean; strike?: boolean; code?: boolean; link?: string };
 type Block =
   | { kind: "heading"; level: number; runs: Run[] }
   | { kind: "paragraph"; runs: Run[]; indent?: number; quote?: boolean }
@@ -34,7 +34,8 @@ const runsOf = (node: TiptapNode): Run[] => {
   const runs: Run[] = [];
   const walk = (current: TiptapNode) => {
     if (current.type === "text") {
-      const marks = ((current as { marks?: Array<{ type: string }> }).marks ?? []).map((mark) => mark.type);
+      const markList = (current as { marks?: Array<{ type: string; attrs?: { href?: string } }> }).marks ?? [];
+      const marks = markList.map((mark) => mark.type);
       runs.push({
         text: (current as { text?: string }).text ?? "",
         bold: marks.includes("bold"),
@@ -42,6 +43,7 @@ const runsOf = (node: TiptapNode): Run[] => {
         underline: marks.includes("underline") || marks.includes("link"),
         strike: marks.includes("strike"),
         code: marks.includes("code"),
+        link: markList.find((mark) => mark.type === "link")?.attrs?.href,
       });
       return;
     }
@@ -60,14 +62,19 @@ const runsOf = (node: TiptapNode): Run[] => {
   return runs.length ? runs : [{ text: textOf(node) }];
 };
 
-const tableRows = (node: TiptapNode): string[][] =>
-  (node.content ?? [])
-    .filter((row) => row.type === "tableRow")
-    .map((row) =>
-      ((row as TiptapNode).content ?? []).map((cell) =>
-        ((cell as TiptapNode).content ?? []).map((child) => textOf(child as TiptapNode)).join("\n").trim(),
-      ),
-    );
+const tableRows = (node: TiptapNode): string[][] => {
+  const rows: TiptapNode[] = [];
+  const walk = (current: TiptapNode) => {
+    if (current.type === "tableRow") rows.push(current);
+    (current.content ?? []).forEach((child) => walk(child as TiptapNode));
+  };
+  walk(node);
+  return rows.map((row) =>
+    (row.content ?? [])
+      .filter((cell) => cell.type === "tableCell" || cell.type === "tableHeader")
+      .map((cell) => textOf(cell as TiptapNode).trim()),
+  );
+};
 
 const collectBlocks = (nodes: TiptapNode[], blocks: Block[], depth = 0) => {
   for (const node of nodes) {
@@ -129,7 +136,7 @@ const blocksOf = (document: TiptapDoc): Block[] => {
   return blocks;
 };
 
-const plainRuns = (runs: Run[]) => runs.map((run) => run.text).join("");
+const plainRuns = (runs: Run[]) => runs.map((run) => (run.link && run.link !== run.text ? `${run.text} (${run.link})` : run.text)).join("");
 
 // ---------- minimal store-only ZIP (for DOCX) ----------
 
@@ -210,7 +217,7 @@ const runXml = (run: Run) => {
     run.strike ? "<w:strike/>" : "",
     run.code ? '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>' : "",
   ].join("");
-  const parts = run.text.split("\n");
+  const parts = (run.link && run.link !== run.text ? `${run.text} (${run.link})` : run.text).split("\n");
   const body = parts
     .map((part, index) => `${index ? "<w:br/>" : ""}<w:t xml:space="preserve">${xmlEscape(part)}</w:t>`)
     .join("");
@@ -276,7 +283,7 @@ export const buildNoteDocx = (input: NoteOfficeExportInput): Blob => {
     [1, 2, 3, 4, 5, 6]
       .map(
         (level) =>
-          `<w:style w:type="paragraph" w:styleId="Heading${level}"><w:name w:val="heading ${level}"/><w:rPr><w:b/><w:sz w:val="${36 - level * 2}"/></w:rPr></w:style>`,
+          `<w:style w:type="paragraph" w:styleId="Heading${level}"><w:name w:val="heading ${level}"/><w:rPr><w:b/><w:sz w:val="${38 - level * 4}"/></w:rPr></w:style>`,
       )
       .join("") +
     `</w:styles>`;
@@ -337,6 +344,14 @@ export const buildNoteXlsx = async (input: NoteOfficeExportInput): Promise<Blob>
   const workbook = utils.book_new();
   const sheet = utils.aoa_to_sheet(rows);
   sheet["!cols"] = [{ wch: 18 }, { wch: 90 }];
+  sheet["!merges"] = rows
+    .map((row, index) => (index >= 5 && row.length === 1 ? { s: { r: index, c: 0 }, e: { r: index, c: 1 } } : null))
+    .filter(Boolean) as Array<{ s: { r: number; c: number }; e: { r: number; c: number } }>;
+  sheet["!rows"] = rows.map((row) => {
+    const text = row.join(" ");
+    const lines = text.split("\n").reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 52)), 0);
+    return { hpt: Math.min(220, Math.max(15, lines * 15)) };
+  });
   utils.book_append_sheet(workbook, sheet, "笔记");
   tables.forEach((table, index) => {
     const tableSheet = utils.aoa_to_sheet(table);
