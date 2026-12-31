@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import "katex/dist/katex.min.css";
 import type { MemoDetail, MemoEditSession } from "@edgeever/shared";
 import { useNoteProseStylePreference } from "@/lib/note-prose-style-preference";
+import { preopenNotePrintWindow } from "@/lib/note-print-window";
 import { useMemoReadingStyle } from "@/lib/memo-reading-style";
 import { readAiSpaceShortcutPreference } from "@/lib/ai-space-shortcut-preference";
 import { useStandaloneMobileEditor } from "@/hooks/useStandaloneMobileEditor";
@@ -821,7 +822,7 @@ const RichEditorPane = ({
           onOpenInNewWindow={onOpenInNewWindow ? () => onOpenInNewWindow(memo.id) : undefined}
           onExportMarkdown={docActions.handleExportMarkdown}
           onExportHtml={() => void docActions.handleExportHtml()}
-          onExportPdf={() => docActions.handleExportPdf()}
+          onExportPdf={() => docActions.handleExportPdf(preopenNotePrintWindow())}
           onExportWord={docActions.handleExportWord}
           onExportExcel={docActions.handleExportExcel}
           onOpenImageShare={docActions.handleOpenImageShare}
