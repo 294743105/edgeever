@@ -3295,6 +3295,8 @@ export const ru = {
     duplicateFilesUnavailable: "Часть файлов заметки недоступна, поэтому её нельзя дублировать.",
     exportHtml: "Экспорт HTML",
     exportPdf: "Экспорт PDF",
+    exportWord: "Экспорт Word",
+    exportExcel: "Экспорт Excel",
     exportPng: "Экспорт PNG",
     exportJpeg: "Экспорт JPEG",
     imageExport: {

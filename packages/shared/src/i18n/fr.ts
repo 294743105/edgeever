@@ -3490,6 +3490,8 @@ export const fr = {
     duplicateFilesUnavailable: "Certains fichiers de cette note sont indisponibles, elle ne peut donc pas être dupliquée.",
     exportHtml: "Exporter en HTML",
     exportPdf: "Exporter en PDF",
+    exportWord: "Exporter Word",
+    exportExcel: "Exporter Excel",
     exportPng: "Exporter en PNG",
     exportJpeg: "Exporter en JPEG",
     imageExport: {

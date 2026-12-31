@@ -3271,6 +3271,8 @@ export const enUS = {
     duplicateFilesUnavailable: "Some files of this note are unavailable, so it cannot be duplicated.",
     exportHtml: "Export HTML",
     exportPdf: "Export PDF",
+    exportWord: "Export Word",
+    exportExcel: "Export Excel",
     exportPng: "Export PNG",
     exportJpeg: "Export JPEG",
     imageExport: {

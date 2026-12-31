@@ -822,6 +822,8 @@ const RichEditorPane = ({
           onExportMarkdown={docActions.handleExportMarkdown}
           onExportHtml={() => void docActions.handleExportHtml()}
           onExportPdf={() => docActions.handleExportPdf()}
+          onExportWord={docActions.handleExportWord}
+          onExportExcel={docActions.handleExportExcel}
           onOpenImageShare={docActions.handleOpenImageShare}
           onMoreMenuOpenChange={docActions.handleMoreMenuOpenChange}
           onRestoreMemo={() => void onRestored(memo.id)}

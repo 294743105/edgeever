@@ -206,6 +206,8 @@ export type EditorPaneHeaderProps = {
   onExportMarkdown: () => void;
   onExportHtml: () => void;
   onExportPdf: () => void;
+  onExportWord: () => void;
+  onExportExcel: () => void;
   onOpenImageShare: () => void;
   onMoreMenuOpenChange: (open: boolean) => void;
   onRestoreMemo: () => void;
@@ -350,6 +352,8 @@ export const EditorPaneHeader = ({
   onExportMarkdown,
   onExportHtml,
   onExportPdf,
+  onExportWord,
+  onExportExcel,
   onOpenImageShare,
   onMoreMenuOpenChange,
   onRestoreMemo,
@@ -786,6 +790,8 @@ export const EditorPaneHeader = ({
               onExportMarkdown={onExportMarkdown}
               onExportHtml={onExportHtml}
               onExportPdf={onExportPdf}
+              onExportWord={onExportWord}
+              onExportExcel={onExportExcel}
               onOpenImageShare={onOpenImageShare}
               onMoreMenuOpenChange={onMoreMenuOpenChange}
               onRestoreMemo={onRestoreMemo}

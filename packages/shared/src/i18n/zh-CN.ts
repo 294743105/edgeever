@@ -3296,6 +3296,8 @@ export const zhCN = {
     duplicateFilesUnavailable: "这条笔记的部分文件不可用，无法创建副本。",
     exportHtml: "导出 HTML",
     exportPdf: "导出 PDF",
+    exportWord: "导出 Word",
+    exportExcel: "导出 Excel",
     exportPng: "导出 PNG",
     exportJpeg: "导出 JPEG",
     imageExport: {

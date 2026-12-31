@@ -128,6 +128,8 @@ export type MemoDocumentAction =
   | "export-markdown"
   | "export-html"
   | "export-pdf"
+  | "export-word"
+  | "export-excel"
   | "share-image"
   | "save-as-template"
   | "copy-wechat";

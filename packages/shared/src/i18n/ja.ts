@@ -3284,6 +3284,8 @@ export const ja = {
     duplicateFilesUnavailable: "このノートの一部のファイルを利用できないため、複製できません。",
     exportHtml: "HTML をエクスポート",
     exportPdf: "PDF をエクスポート",
+    exportWord: "Word をエクスポート",
+    exportExcel: "Excel をエクスポート",
     exportPng: "PNG をエクスポート",
     exportJpeg: "JPEG をエクスポート",
     imageExport: {

@@ -200,6 +200,20 @@ export const useEditorDocumentActions = ({
     }
   }, [editor, i18n.language, i18n.resolvedLanguage, memo, notebookName, resolveExportContent, t, tagsText, title]);
 
+
+  const handleExportOffice = useCallback(async (format: "docx" | "xlsx") => {
+    const content = resolveExportContent();
+    if (!content || !memo) return;
+    try {
+      const office = await import("@/lib/note-office-export");
+      const input = { document: content.document, title, notebook: notebookName, tags: parseTagsText(tagsText), updatedAt: formatDateTime(memo.updatedAt), fallbackTitle: t("common.untitledMemo") };
+      if (format === "docx") office.downloadNoteDocx(input);
+      else await office.downloadNoteXlsx(input);
+    } catch { window.alert(t("editor.htmlExport.error")); }
+  }, [memo, notebookName, resolveExportContent, t, tagsText, title]);
+  const handleExportWord = useCallback(() => void handleExportOffice("docx"), [handleExportOffice]);
+  const handleExportExcel = useCallback(() => void handleExportOffice("xlsx"), [handleExportOffice]);
+
   useLayoutEffect(() => {
     menuSelection.current = null;
     setImageShareSource(null);
@@ -272,6 +286,8 @@ export const useEditorDocumentActions = ({
         exportHtml: () => void handleExportHtml(),
         exportMarkdown: handleExportMarkdown,
         exportPdf: handleExportPdf,
+        exportWord: handleExportWord,
+        exportExcel: handleExportExcel,
         saveAsTemplate: handleSaveAsTemplate,
         share: () => {
           if (canShareMemo) setShareOpen(true);
@@ -289,6 +305,8 @@ export const useEditorDocumentActions = ({
     handleExportHtml,
     handleExportMarkdown,
     handleExportPdf,
+    handleExportWord,
+    handleExportExcel,
     openImageShare,
     handleSaveAsTemplate,
     hydratedEditorMemoId,
@@ -301,6 +319,8 @@ export const useEditorDocumentActions = ({
     handleExportHtml,
     handleExportMarkdown,
     handleExportPdf,
+    handleExportWord,
+    handleExportExcel,
     handleMoreMenuOpenChange,
     handleOpenImageShare: () => openImageShare(menuSelection.current),
     handleSaveAsTemplate,

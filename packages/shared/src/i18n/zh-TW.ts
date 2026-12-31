@@ -3296,6 +3296,8 @@ export const zhTW = {
     duplicateFilesUnavailable: "這條筆記的部分檔案不可用，無法建立副本。",
     exportHtml: "匯出 HTML",
     exportPdf: "匯出 PDF",
+    exportWord: "匯出 Word",
+    exportExcel: "匯出 Excel",
     exportPng: "匯出 PNG",
     exportJpeg: "匯出 JPEG",
     imageExport: {

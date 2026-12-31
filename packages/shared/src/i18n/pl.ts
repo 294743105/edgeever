@@ -3284,6 +3284,8 @@ export const pl = {
     duplicateFilesUnavailable: "Część plików tej notatki jest niedostępna, więc nie można jej zduplikować.",
     exportHtml: "Eksportuj HTML",
     exportPdf: "Eksportuj PDF",
+    exportWord: "Eksportuj Word",
+    exportExcel: "Eksportuj Excel",
     exportPng: "Eksportuj PNG",
     exportJpeg: "Eksportuj JPEG",
     imageExport: {

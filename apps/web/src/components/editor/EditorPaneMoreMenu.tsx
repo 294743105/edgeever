@@ -9,6 +9,8 @@ import {
   CopyPlus,
   FileCode2,
   FileDown,
+  FileSpreadsheet,
+  FileText,
   Globe,
   History,
   Image as ImageIcon,
@@ -62,6 +64,8 @@ export type EditorPaneMoreMenuProps = {
   onExportMarkdown: () => void;
   onExportHtml: () => void;
   onExportPdf: () => void;
+  onExportWord: () => void;
+  onExportExcel: () => void;
   onOpenImageShare: () => void;
   onMoreMenuOpenChange: (open: boolean) => void;
   onRestoreMemo: () => void;
@@ -101,6 +105,8 @@ export const EditorPaneMoreMenu = ({
   onExportMarkdown,
   onExportHtml,
   onExportPdf,
+  onExportWord,
+  onExportExcel,
   onOpenImageShare,
   onMoreMenuOpenChange,
   onRestoreMemo,
@@ -257,6 +263,20 @@ export const EditorPaneMoreMenu = ({
           >
             <Printer className="h-4 w-4 text-slate-500" />
             {t("editor.exportPdf")}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            className="flex h-9 w-full items-center gap-2 px-3 text-left text-xs text-slate-700 hover:bg-slate-50 cursor-pointer outline-none"
+            onClick={onExportWord}
+          >
+            <FileText className="h-4 w-4 text-slate-500" />
+            {t("editor.exportWord")}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            className="flex h-9 w-full items-center gap-2 px-3 text-left text-xs text-slate-700 hover:bg-slate-50 cursor-pointer outline-none"
+            onClick={onExportExcel}
+          >
+            <FileSpreadsheet className="h-4 w-4 text-slate-500" />
+            {t("editor.exportExcel")}
           </DropdownMenuItem>
           <DropdownMenuItem
             className="flex h-9 w-full items-center gap-2 px-3 text-left text-xs text-slate-700 hover:bg-slate-50 cursor-pointer outline-none"

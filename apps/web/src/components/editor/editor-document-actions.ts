@@ -44,6 +44,8 @@ export const dispatchMemoDocumentAction = (
     exportHtml: () => void;
     exportMarkdown: () => void;
     exportPdf: (printWindow?: Window | null) => void;
+    exportWord: () => void;
+    exportExcel: () => void;
     saveAsTemplate: () => void;
     share: () => void;
     shareImage: () => void;
@@ -63,6 +65,12 @@ export const dispatchMemoDocumentAction = (
       break;
     case "export-pdf":
       handlers.exportPdf(printWindow);
+      break;
+    case "export-word":
+      handlers.exportWord();
+      break;
+    case "export-excel":
+      handlers.exportExcel();
       break;
     case "share-image":
       handlers.shareImage();

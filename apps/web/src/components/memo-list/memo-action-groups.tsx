@@ -7,6 +7,7 @@ import {
   CopyPlus,
   FileCode2,
   FileDown,
+  FileSpreadsheet,
   FileText as FileIcon,
   Folder,
   Globe,
@@ -200,6 +201,18 @@ export const buildMemoActionGroups = ({
       label: t("editor.exportPdf"),
       icon: <Printer className="h-4 w-4 text-slate-500" />,
       onSelect: () => onRequestDocumentAction(memo, "export-pdf"),
+    },
+    {
+      id: "export-word",
+      label: t("editor.exportWord"),
+      icon: <FileIcon className="h-4 w-4 text-slate-500" />,
+      onSelect: () => onRequestDocumentAction(memo, "export-word"),
+    },
+    {
+      id: "export-excel",
+      label: t("editor.exportExcel"),
+      icon: <FileSpreadsheet className="h-4 w-4 text-slate-500" />,
+      onSelect: () => onRequestDocumentAction(memo, "export-excel"),
     },
     {
       id: "share-image",
